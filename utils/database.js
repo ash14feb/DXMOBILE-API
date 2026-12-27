@@ -35,7 +35,7 @@ AiBEXtS2V1ZQEwEXD1Y1bHN2jKyab8O2Yz9eyt4FC4McHXZeCr+vjnVaWsZfBPNn
 tDuGdN66NNljilaXzbJO2KOOAVCUAKANPNmyX4mBFhURYhFuvT02GE3oTXk3qHQ4
 CnMiHQIjqoBHiryoL0Prz9YOh5JRD/kXn2pMB7US4mKiLtGg7ZGdpkFuG/W4DK95
 R4WgTg==
------END CERTIFICATE-----`
+-----END CERTIFICATE-------`
             },
             waitForConnections: true,
             connectionLimit: 10,
