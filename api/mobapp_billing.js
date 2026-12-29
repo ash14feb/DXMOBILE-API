@@ -14,7 +14,7 @@ router.get('/history/:rfid', async (req, res) => {
         const offset = parseInt(req.query.offset) || 0;
 
         const verify = await db.query(
-            'SELECT id FROM es_customer WHERE rfid = ? AND phone = ? LIMIT 1',
+            "SELECT id FROM es_customer WHERE rfid = ? AND phone = ? AND UPPER(status) = 'ACTIVE' LIMIT 1",
             [rfid, phone]
         );
 
@@ -64,7 +64,7 @@ router.get('/recent/:rfid', async (req, res) => {
         const { phone } = req.customer;
 
         const verify = await db.query(
-            'SELECT id FROM es_customer WHERE rfid = ? AND phone = ? LIMIT 1',
+            "SELECT id FROM es_customer WHERE rfid = ? AND phone = ? AND UPPER(status) = 'ACTIVE' LIMIT 1",
             [rfid, phone]
         );
 

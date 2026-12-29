@@ -16,7 +16,7 @@ router.post('/send-otp', async (req, res) => {
         }
 
         const customers = await db.query(
-            'SELECT * FROM es_customer WHERE phone = ? ORDER BY id DESC',
+            "SELECT * FROM es_customer WHERE phone = ? AND UPPER(status) = 'ACTIVE' ORDER BY id DESC",
             [phone]
         );
 
@@ -60,7 +60,7 @@ router.post('/verify-otp', async (req, res) => {
         }
 
         const customers = await db.query(
-            'SELECT * FROM es_customer WHERE phone = ? ORDER BY id DESC',
+            "SELECT * FROM es_customer WHERE phone = ? AND UPPER(status) = 'ACTIVE' ORDER BY id DESC",
             [phone]
         );
 

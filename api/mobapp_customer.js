@@ -11,7 +11,7 @@ router.get('/profile', async (req, res) => {
         const { phone, rfid } = req.customer;
 
         const customer = await db.query(
-            'SELECT id, name, phone, rfid, balance_main, balance_bonus FROM es_customer WHERE phone = ? AND rfid = ? LIMIT 1',
+            "SELECT id, name, phone, rfid, balance_main, balance_bonus FROM es_customer WHERE phone = ? AND rfid = ? AND UPPER(status) = 'ACTIVE' LIMIT 1",
             [phone, rfid]
         );
 
@@ -40,7 +40,7 @@ router.get('/cards', async (req, res) => {
         const { phone } = req.customer;
 
         const cards = await db.query(
-            'SELECT id, rfid, name, balance_main, balance_bonus FROM es_customer WHERE phone = ? ORDER BY id DESC',
+            "SELECT id, rfid, name, balance_main, balance_bonus FROM es_customer WHERE phone = ? AND UPPER(status) = 'ACTIVE' ORDER BY id DESC",
             [phone]
         );
 
@@ -63,7 +63,7 @@ router.get('/balance/:rfid', async (req, res) => {
         const { phone } = req.customer;
 
         const customer = await db.query(
-            'SELECT balance_main, balance_bonus FROM es_customer WHERE rfid = ? AND phone = ? LIMIT 1',
+            "SELECT balance_main, balance_bonus FROM es_customer WHERE rfid = ? AND phone = ? AND UPPER(status) = 'ACTIVE' LIMIT 1",
             [rfid, phone]
         );
 
@@ -100,7 +100,7 @@ router.post('/switch-card', async (req, res) => {
         }
 
         const customer = await db.query(
-            'SELECT id, name, phone, rfid, balance_main, balance_bonus FROM es_customer WHERE rfid = ? AND phone = ? LIMIT 1',
+            "SELECT id, name, phone, rfid, balance_main, balance_bonus FROM es_customer WHERE rfid = ? AND phone = ? AND UPPER(status) = 'ACTIVE' LIMIT 1",
             [rfid, phone]
         );
 
