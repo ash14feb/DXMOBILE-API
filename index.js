@@ -7,6 +7,7 @@ const mobappAuthRoutes = require('./api/mobapp_auth');
 const mobappCustomerRoutes = require('./api/mobapp_customer');
 const mobappBillingRoutes = require('./api/mobapp_billing');
 const mobappRechargeRoutes = require('./api/mobapp_recharges');
+const mobappGamesRoutes = require('./api/mobapp_games');
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use('/mobapp_api/auth', mobappAuthRoutes);
 app.use('/mobapp_api/customer', mobappCustomerRoutes);
 app.use('/mobapp_api/billing', mobappBillingRoutes);
 app.use('/mobapp_api/recharges', mobappRechargeRoutes);
+app.use('/mobapp_api/games', mobappGamesRoutes);
 
 app.use('*', (req, res) => {
     res.status(404).json({
